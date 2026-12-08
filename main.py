@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Prediction: Solana's lowest price in the next 24 hours."""
+"""Prediction: Solana's lowest price in the next 24 hours.
+Single definite price call with a concrete reason."""
 
 import os
 
@@ -13,6 +14,7 @@ def resolve_output_path():
 
 def main():
     line = ENTRY.strip()
+    assert "\n" not in line, "entry must be a single line"
     assert 1 <= len(line) <= 180, "entry must be 1-180 chars"
     path = resolve_output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
